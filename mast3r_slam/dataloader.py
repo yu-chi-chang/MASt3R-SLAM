@@ -103,7 +103,7 @@ class EurocDataset(MonocularDataset):
         ]
         self.timestamps = tstamp_rgb[:, 0]
         with open(self.dataset_path / "mav0/cam0/sensor.yaml") as f:
-            self.cam0 = yaml.load(f, Loader=yaml.FullLoader)
+            self.cam0 = yaml.safe_load(f)
         W, H = self.cam0["resolution"]
         intrinsics = self.cam0["intrinsics"]
         distortion = np.array(self.cam0["distortion_coefficients"])

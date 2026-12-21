@@ -180,7 +180,8 @@ def get_reconstructed_scene(outdir, gradio_delete_cache, model, device, silent, 
             current_scene_state.outfile_name is not None:
         outfile_name = current_scene_state.outfile_name
     else:
-        outfile_name = tempfile.mktemp(suffix='_scene.glb', dir=outdir)
+        fd, outfile_name = tempfile.mkstemp(suffix='_scene.glb', dir=outdir)
+        os.close(fd)
 
     scene_state = SparseGAState(scene, gradio_delete_cache, cache_dir, outfile_name)
     outfile = get_3D_model_from_scene(silent, scene_state, min_conf_thr, as_pointcloud, mask_sky,
